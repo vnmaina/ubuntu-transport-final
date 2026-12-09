@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CollectionsPage() {
   const [collections, organization] = await Promise.all([
-    fetchQuery(api.collections.listPublishedCollections),
+    fetchQuery(api.collections.listPublishedCollections).catch(() => []),
     fetchQuery(api.organization.getOrganization).catch(() => null),
   ]);
 

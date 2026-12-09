@@ -22,7 +22,7 @@ interface PageProps {
 
 async function loadData(slug: string) {
   const [post, organization] = await Promise.all([
-    fetchQuery(api.blog.getBlogPostBySlug, { slug }),
+    fetchQuery(api.blog.getBlogPostBySlug, { slug }).catch(() => null),
     fetchQuery(api.organization.getOrganization).catch(() => null),
   ]);
   return { post, organization };

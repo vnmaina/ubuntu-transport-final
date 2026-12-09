@@ -22,7 +22,7 @@ interface PageProps {
 }
 
 async function loadCollection(slug: string) {
-  return fetchQuery(api.collections.getCollectionBySlug, { slug });
+  return fetchQuery(api.collections.getCollectionBySlug, { slug }).catch(() => null);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -85,7 +85,7 @@ export default async function CollectionPage({ params }: PageProps) {
     fetchQuery(api.organization.getOrganization).catch(() => null),
     fetchQuery(api.collections.getPublishedItemsByCollection, {
       collectionId: collection._id,
-    }),
+    }).catch(() => []),
   ]);
 
   const siteUrl = getSiteUrl(organization);

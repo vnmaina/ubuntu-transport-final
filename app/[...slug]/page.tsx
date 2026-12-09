@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const slugPath = slug.join("/");
 
   const [page, organization] = await Promise.all([
-    fetchQuery(api.pages.getBySlug, { slug: slugPath }),
+    fetchQuery(api.pages.getBySlug, { slug: slugPath }).catch(() => null),
     fetchQuery(api.organization.getOrganization).catch(() => null),
   ]);
 
@@ -81,7 +81,7 @@ export default async function DynamicPage({ params }: PageProps) {
 
   // Resolve matching schema node object from Convex database context directly during SSR lifecycle
   const [page, organization] = await Promise.all([
-    fetchQuery(api.pages.getBySlug, { slug: slugPath }),
+    fetchQuery(api.pages.getBySlug, { slug: slugPath }).catch(() => null),
     fetchQuery(api.organization.getOrganization).catch(() => null),
   ]);
 

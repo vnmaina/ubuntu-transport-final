@@ -19,8 +19,8 @@ interface PageProps {
 
 async function loadData(slug: string, itemSlug: string) {
   const [collection, item] = await Promise.all([
-    fetchQuery(api.collections.getCollectionBySlug, { slug }),
-    fetchQuery(api.collections.getCollectionItemBySlug, { slug: itemSlug }),
+    fetchQuery(api.collections.getCollectionBySlug, { slug }).catch(() => null),
+    fetchQuery(api.collections.getCollectionItemBySlug, { slug: itemSlug }).catch(() => null),
   ]);
   return { collection, item };
 }

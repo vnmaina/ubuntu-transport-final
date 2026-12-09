@@ -18,7 +18,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 async function resolveHomePage() {
-  const pages = await fetchQuery(api.pages.getPublishedPagesForNav);
+  const pages = await fetchQuery(api.pages.getPublishedPagesForNav).catch(() => []);
   if (!pages || pages.length === 0) return null;
   return pages.find((p) => p.title.toLowerCase() === "home") || pages[0];
 }
@@ -73,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const [pages, organization] = await Promise.all([
-    fetchQuery(api.pages.getPublishedPagesForNav),
+    fetchQuery(api.pages.getPublishedPagesForNav).catch(() => []),
     fetchQuery(api.organization.getOrganization).catch(() => null),
   ]);
 
